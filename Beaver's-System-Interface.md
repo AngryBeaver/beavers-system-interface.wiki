@@ -160,7 +160,7 @@ const canAddCurrencies = beaversSystemInterface.actorCanAddCurrencies(actor, cur
 ````
 - bsa-x: not needed.
 - typescript
-````typescript
+````javascript
 actorCanAddCurrencies:(actor, currencies: Currencies)=>boolean;
 ````
 # actorAddCurrencies
@@ -179,6 +179,4 @@ await beaversSystemInterface.actorAddCurrencies(actor, currencies);
 async actorAddCurrencies(actor, currencies: Currencies) {
 ...
 }
-````
-
 ````
