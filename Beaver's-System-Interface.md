@@ -122,11 +122,63 @@ Promise<any>
 const roll = await beaversSystemInterface.actorRollAbility(actor,abilityId);
 ````
 - bsa-x
-````typescript
+````javascript
 async actorRollAbility(actor, abilityId:string) {
   return ...
 }
 ````
 - known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
 
+# actorGetCurrencies
+- functionality: transforms the actor currencies into a system independent representation of currencies
+- return: system independent representation of currencies
+````typescript
+{
+    [id: string]: number
+}
+````
+- usage 
+```` javascript
+const currencies = await beaversSystemInterface.actorGetCurrencies(actor);
+````
+- bsa-x
+````typescript
+actorGetCurrencies(actor) {
+  return ...
+}
+````
+# actorCanAddCurrencies
+Currencies can be negative.
+- functionality: tests if an actor can currencies without any error e.g. result is not negative.
+- return: true if the system allows this transaction.
+````
+boolean
+````
+- usage 
+```` javascript
+const canAddCurrencies = beaversSystemInterface.actorCanAddCurrencies(actor, currencies);
+````
+- bsa-x: not needed.
+- typescript
+````typescript
+actorCanAddCurrencies:(actor, currencies: Currencies)=>boolean;
+````
+# actorAddCurrencies
+Currencies can be negative.
+- functionality: add Currencies to the actor
+- return: void but may throw an error e.g. if result is not valid.
+````
+ Promise<boolean>
+````
+- usage 
+```` javascript
+await beaversSystemInterface.actorAddCurrencies(actor, currencies);
+````
+- bsa-x
+````javascript
+async actorAddCurrencies(actor, currencies: Currencies) {
+...
+}
+````
 
+````
