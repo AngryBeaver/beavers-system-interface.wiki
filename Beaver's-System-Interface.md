@@ -1,7 +1,7 @@
 # configSkills
 - functionality: none
 - return: a list of Skills available
-[SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
+  - [SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
 - usage 
 ```` javascript
 const skillList= beaversSystemInterface.configSkills;
@@ -15,13 +15,7 @@ get configSkills() {
 # configAbilities
 - functionality: none
 - return: a list of Abilities available
-````javascript
-{
-        id: string,
-        label: string,
-        uuid?: string //system dependent if this is an item
-}[]
-````
+  - [AbilityConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#abilityconfig)[]
 - usage 
 ```` javascript
 const abilityList= beaversSystemInterface.configAbilities;
@@ -36,15 +30,7 @@ get configAbilities() {
 This is for the one! main currencySystem only e.g. do not mix Dollar and Euro.
 - functionality: none
 - return: a list of Currencies available.
-````javascript
-{
-        id: string,
-        label: string,
-        factor: number, //factor how often the lowest currency fits into this currency
-        uuid?: string, //system dependent if this is an item
-        [key: string]: unknown; //this is system dependent information! do not rely on it. It maybe used for internal behavior.
-}[]
-````
+  - [CurrencyConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencyconfig)[]
 - usage 
 ```` javascript
 const currencyList= beaversSystemInterface.configCurrencies;
@@ -59,9 +45,7 @@ get configCurrencies() {
 # configCanRollAbility
 - functionality: none
 - return: true when your system knows how to roll on an ability
-````javascript
-boolean
-````
+  - boolean
 - usage 
 ```` javascript
 const canRollAbility = beaversSystemInterface.configCanRollAbility;
@@ -75,9 +59,7 @@ get configCanRollAbility() {
 # configLootItemType
 - functionality: none
 - return: the item type that is used for loot/money/treasure items.
-````javascript
-string
-````
+  - string
 - usage 
 ```` javascript
 const lootItemType= beaversSystemInterface.configLootItemType;
@@ -91,9 +73,7 @@ get configLootItemType() {
 # actorRollSkill
 - functionality: lets an actor roll on a skill
 - return: the roll
-````javascript
-Promise<any>
-````
+  - Promise<any>
 - usage 
 ```` javascript
 const roll = await beaversSystemInterface.actorRollSkill(actor,skillId);
@@ -108,9 +88,7 @@ async actorRollSkill(actor, skillId:sting) {
 # actorRollAbility
 - functionality: lets an actor roll on an ability
 - return: the roll
-````javascript
-Promise<any>
-````
+  - Promise<any>
 - usage 
 ```` javascript
 const roll = await beaversSystemInterface.actorRollAbility(actor,abilityId);
@@ -126,11 +104,7 @@ async actorRollAbility(actor, abilityId:string) {
 # actorGetCurrencies
 - functionality: transforms the actor currencies into a system independent representation of currencies
 - return: system independent representation of currencies
-````typescript
-{
-    [id: string]: number
-}
-````
+  - [Currencies](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencies)
 - usage 
 ```` javascript
 const currencies = await beaversSystemInterface.actorGetCurrencies(actor);
@@ -145,9 +119,7 @@ actorGetCurrencies(actor) {
 Currencies can be negative.
 - functionality: tests if an actor can currencies without any error e.g. result is not negative.
 - return: true if the system allows this transaction.
-````
-boolean
-````
+  - boolean
 - usage 
 ```` javascript
 const canAddCurrencies = beaversSystemInterface.actorCanAddCurrencies(actor, currencies);
@@ -161,9 +133,7 @@ actorCanAddCurrencies:(actor, currencies: Currencies)=>boolean;
 Currencies can be negative.
 - functionality: add Currencies to the actor
 - return: void but may throw an error e.g. if result is not valid.
-````
- Promise<boolean>
-````
+  - Promise<void>
 - usage 
 ```` javascript
 await beaversSystemInterface.actorAddCurrencies(actor, currencies);
