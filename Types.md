@@ -47,7 +47,7 @@ interface CurrencyConfig {
     id: string,
     label: string,
     factor: number, //factor how often the lowest currency fits into this currency
-    uuid?: string, //system dependent if this is an item
-    [key: string]: unknown; //this is system dependent information! do not rely on it. It maybe used for internal behavior.
+    uuid?: string, //system dependent if currency is an item instead of an attribute
+    component?: Component //will get automatically attached when an uuid is given
 }
 ````
