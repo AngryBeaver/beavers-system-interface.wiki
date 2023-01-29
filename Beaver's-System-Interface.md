@@ -315,3 +315,47 @@ await beaversSystemInterface.currenciesToLowestValue(currencies);
 ````javascript
 currencyToCurrencies: (lowestValue: number)=>Currencies;
 ````
+
+# itemPriceAttribute
+- functionality: none
+- return: attribute path to find price on item
+  - ``string``
+- usage:
+```` javascript
+const price = item[beaversSystemInterface.itemPriceAttribute];
+````
+- bsa-x: 
+````javascript
+get itemQuantityAttribute(): string {
+  ...
+}
+````
+
+# itemQuantityAttribute
+- functionality: none
+- return: attribute path to find quantity on item
+  - ``string``
+- usage:
+```` javascript
+const price = item[beaversSystemInterface.itemQuantityAttribute];
+````
+- bsa-x: 
+````javascript
+get itemQuantityAttribute(): string {
+  ...
+}
+````
+
+# uuidToDocument
+- functionality: get the Document to an uuid //same as fromUuid() but works on Compendiums too
+- return: entity
+  - ``Promise<foundry.abstract.Document<any, any>>``
+- usage:
+```` javascript
+const entity = await beaversSystemInterface.uuidToDocument(uuid);
+````
+- bsa-x: not needed
+- typescript
+````javascript
+ uuidToDocument: (string)=>Promise<foundry.abstract.Document<any, any>>
+````
