@@ -1,13 +1,7 @@
 # configSkills
 - functionality: none
 - return: a list of Skills available
-````javascript
-{
-        id: string,
-        label: string,
-        uuid?: string //system dependent if this is an item
-}[]
-````
+  - [SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
 - usage 
 ```` javascript
 const skillList= beaversSystemInterface.configSkills;
