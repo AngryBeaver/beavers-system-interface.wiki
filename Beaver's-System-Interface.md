@@ -67,7 +67,7 @@ const lootItemType= beaversSystemInterface.configLootItemType;
 - functionality: lets an actor roll on a skill
 ````javascript
 async function(actor, skillId:sting) {
-#system specific implementation
+#depends on bsa-x
 }
 ````
 - return: the roll
