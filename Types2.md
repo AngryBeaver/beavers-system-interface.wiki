@@ -8,7 +8,7 @@ interface ComponentData {
     img: string;
     quantity: number;
     itemType?: string;      //if it is of type item there is an itemType
-    [key: string]: unknown; //this is system dependent information! do not relay on it. It is only needed for internal behavior e.g. isSame.
+    [key: string]: unknown; //this is system dependent information! do not rely on it. It is only needed for internal behavior e.g. isSame.
 
 }
 ````
