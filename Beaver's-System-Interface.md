@@ -36,11 +36,46 @@ Currencies can be negative.
 ```` javascript
 await beaversSystemInterface.actorCurrenciesAdd(actor, currencies);
 ````
-- bsa-x
+- bsa-x: optional when default implementation is not for your system
+- default: only works if your system uses items for currencies
 ````javascript
-async actorCurrenciesAdd(actor, currencies: Currencies) {
-...
-}
+actorCurrenciesAdd(actor, currencies: Currencies): Promise<void> {
+            const actorCurrencies = beaversSystemInterface.actorCurrenciesGet(actor);
+            const actorValue = beaversSystemInterface.currenciesToLowestValue(actorCurrencies);
+            const addValue = beaversSystemInterface.currenciesToLowestValue(currencies);
+            const result = actorValue+addValue;
+            if (result < 0) {
+                throw new Error("negative money");
+            }
+            const resultCurrencies = beaversSystemInterface.currencyToCurrencies(result);
+            actor = await fromUuid(actor.uuid);
+            const deleteItems:string[] = []
+            const createItems:any[] = [];
+            //delete all previous currency items
+            beaversSystemInterface.configCurrencies.forEach(
+                currency => {
+                    const actorCurrencyComponent = beaversSystemInterface.actorComponentFind(actor,currency.component);
+                    if(actorCurrencyComponent.quantity > 0){
+                        deleteItems.push(actorCurrencyComponent.id);
+                    }
+                }
+            )
+            //add currency
+            for(const [key, value] of Object.entries(resultCurrencies)){
+                const configCurrency = this.configCurrencies.find(c=>c.id === key);
+                if(configCurrency === undefined){
+                    throw new Error("currency" +key+ " not valid");
+                }
+                const item = await beaversSystemInterface.uuidToDocument(configCurrency.uuid);
+                const itemData = item.toObject();
+                itemData[beaversSystemInterface.itemQuantityAttribute] = value;
+                if(itemData[beaversSystemInterface.itemQuantityAttribute] > 0) {
+                    createItems.push(itemData);
+                }
+            }
+            await actor.deleteEmbeddedDocuments("Item", deleteItems);
+            await actor.createEmbeddedDocuments("Item", createItems);
+        }
 ````
 
 # actorCurrenciesCanAdd
@@ -66,10 +101,19 @@ actorCurrenciesCanAdd:(actor, currencies: Currencies)=>boolean;
 ```` javascript
 const currencies = await beaversSystemInterface.actorCurrenciesGet(actor);
 ````
-- bsa-x:
-````typescript
-actorCurrenciesGet(actor) {
-  return ...
+- bsa-x: optional when default implementation is not for your system
+- default: only works if your system uses items for currencies
+````javascript
+actorCurrenciesGet(actor): Currencies {
+            const result:Currencies = {};
+            beaversSystemInterface.configCurrencies.forEach(
+                currency => {
+                    const actorCurrencyComponent = beaversSystemInterface.actorComponentFind(actor,currency.component);
+                    result[currency.id] = actorCurrencyComponent.quantity;
+                }
+
+            )
+            return result;
 }
 ````
 
