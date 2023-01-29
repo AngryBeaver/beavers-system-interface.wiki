@@ -1,7 +1,7 @@
 # configSkills
 - functionality: none
 - return: a list of Skills available
-  - [SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
+[SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
 - usage 
 ```` javascript
 const skillList= beaversSystemInterface.configSkills;
