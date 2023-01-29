@@ -1,90 +1,78 @@
-# configSkills
-- functionality: none
-- return: a list of Skills available
-  - [SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
-- usage: 
+# actorComponentFind
+- functionality: find a component on Actor
+- return: Component with quantity amount found on actor
+  - [Component](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#component)
+- usage:
 ```` javascript
-const skillList= beaversSystemInterface.configSkills;
+await beaversSystemInterface.actorComponentFind(actor, component: ComponentData);
 ````
-- bsa-x:
+- bsa-x: not needed.
+- typescript
+````javascript
+actorComponentFind:(actor,component: ComponentData)=>Component;
+````
+
+# actorComponentListAdd
+Component can be negative
+- functionality: Add components to actor
+- return: void can throw Error e.g. when result is negative
+  - ``Promise<void>``
+- usage:
 ```` javascript
-get configSkills() {
- return ...
+await beaversSystemInterface.actorComponentListAdd(actor, componentList);
+````
+- bsa-x: not needed.
+- typescript
+````javascript
+actorComponentListAdd:(actor,componentList: Component[])=>Promise<void>;
+````
+
+# actorCurrenciesAdd
+Currencies can be negative.
+- functionality: add Currencies to the actor
+- return: void but may throw an error e.g. if result is not valid.
+  - ``Promise<void>``
+- usage:
+```` javascript
+await beaversSystemInterface.actorCurrenciesAdd(actor, currencies);
+````
+- bsa-x
+````javascript
+async actorCurrenciesAdd(actor, currencies: Currencies) {
+...
 }
 ````
-# configAbilities
-- functionality: none
-- return: a list of Abilities available
-  - [AbilityConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#abilityconfig)[]
-- usage: 
-```` javascript
-const abilityList= beaversSystemInterface.configAbilities;
-````
-- bsa-x:
-```` javascript
-get configAbilities() {
- return ...
-}
-````
-# configCurrencies
-This is for the one! main currencySystem only e.g. do not mix Dollar and Euro.
-- functionality: none
-- return: a list of Currencies available.
-  - [CurrencyConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencyconfig)[]
-- usage: 
-```` javascript
-const currencyList= beaversSystemInterface.configCurrencies;
-````
-- bsa-x:
-the label returened should be language dependent !
-```` javascript
-get configCurrencies() {
- return ...
-}
-````
-# configCanRollAbility
-- functionality: none
-- return: true when your system knows how to roll on an ability
+
+# actorCurrenciesCanAdd
+Currencies can be negative.
+- functionality: tests if an actor can currencies without any error e.g. result is not negative.
+- return: true if the system allows this transaction.
   - ``boolean``
 - usage: 
 ```` javascript
-const canRollAbility = beaversSystemInterface.configCanRollAbility;
+const canAddCurrencies = beaversSystemInterface.actorCurrenciesCanAdd(actor, currencies);
 ````
-- bsa-x:
-```` javascript
-get configCanRollAbility() {
- return ...
-}
-````
-# configLootItemType
-- functionality: none
-- return: the item type that is used for loot/money/treasure items.
-  - ``string``
-- usage: 
-```` javascript
-const lootItemType= beaversSystemInterface.configLootItemType;
-````
-- bsa-x:
-```` javascript
-get configLootItemType() {
- return ...
-}
-````
-# actorRollSkill
-- functionality: lets an actor roll on a skill
-- return: the roll
-  - ``Promise<any>``
-- usage: 
-```` javascript
-const roll = await beaversSystemInterface.actorRollSkill(actor,skillId);
-````
-- bsa-x:
+- bsa-x: not needed.
+- typescript
 ````javascript
-async actorRollSkill(actor, skillId:sting) {
+actorCurrenciesCanAdd:(actor, currencies: Currencies)=>boolean;
+````
+
+# actorCurrenciesGet
+- functionality: transforms the actor currencies into a system independent representation of currencies
+- return: system independent representation of currencies
+  - [Currencies](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencies)
+- usage: 
+```` javascript
+const currencies = await beaversSystemInterface.actorCurrenciesGet(actor);
+````
+- bsa-x:
+````typescript
+actorCurrenciesGet(actor) {
   return ...
 }
 ````
-- known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
+
 # actorRollAbility
 - functionality: lets an actor roll on an ability
 - return: the roll
@@ -101,81 +89,23 @@ async actorRollAbility(actor, abilityId:string) {
 ````
 - known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
 
-# actorGetCurrencies
-- functionality: transforms the actor currencies into a system independent representation of currencies
-- return: system independent representation of currencies
-  - [Currencies](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencies)
+# actorRollSkill
+- functionality: lets an actor roll on a skill
+- return: the roll
+  - ``Promise<any>``
 - usage: 
 ```` javascript
-const currencies = await beaversSystemInterface.actorGetCurrencies(actor);
+const roll = await beaversSystemInterface.actorRollSkill(actor,skillId);
 ````
 - bsa-x:
-````typescript
-actorGetCurrencies(actor) {
+````javascript
+async actorRollSkill(actor, skillId:sting) {
   return ...
 }
 ````
+- known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
 
-# actorCanAddCurrencies
-Currencies can be negative.
-- functionality: tests if an actor can currencies without any error e.g. result is not negative.
-- return: true if the system allows this transaction.
-  - ``boolean``
-- usage: 
-```` javascript
-const canAddCurrencies = beaversSystemInterface.actorCanAddCurrencies(actor, currencies);
-````
-- bsa-x: not needed.
-- typescript
-````javascript
-actorCanAddCurrencies:(actor, currencies: Currencies)=>boolean;
-````
-# actorAddCurrencies
-Currencies can be negative.
-- functionality: add Currencies to the actor
-- return: void but may throw an error e.g. if result is not valid.
-  - ``Promise<void>``
-- usage:
-```` javascript
-await beaversSystemInterface.actorAddCurrencies(actor, currencies);
-````
-- bsa-x
-````javascript
-async actorAddCurrencies(actor, currencies: Currencies) {
-...
-}
-````
-
-# actorFindComponent
-- functionality: find a component on Actor
-- return: Component with quantity amount found on actor
-  - [Component](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#component)
-- usage:
-```` javascript
-await beaversSystemInterface.actorFindComponent(actor, component: ComponentData);
-````
-- bsa-x: not needed.
-- typescript
-````javascript
-actorFindComponent:(actor,component: ComponentData)=>Component;
-````
-
-# actorAddComponentList
-Component can be negative
-- functionality: Add components to actor
-- return: void can throw Error e.g. when result is negative
-  - ``Promise<void>``
-- usage:
-```` javascript
-await beaversSystemInterface.actorAddComponentList(actor, componentList);
-````
-- bsa-x: not needed.
-- typescript
-````javascript
-actorAddComponentList:(actor,componentList: Component[])=>Promise<void>;
-````
-
-# actorAddSheetAddTab
+# actorSheetAddTab
 - functionality: Adds a Tab to the actorSheet
 - return: void
   - ``void``
@@ -190,55 +120,104 @@ const tabData={
   html: string // html representation of your tab e.g. <i class="fa-light fa-rocket"></i>
 }
 const tabBody=$(await renderTemplate());( //the content of your tab usually something your rendered
-await beaversSystemInterface.actorAddSheetAddTab(sheet, html, actor, tabData, tabBody);
+await beaversSystemInterface.actorSheetAddTab(sheet, html, actor, tabData, tabBody);
 ````
 - bsa-x: 
 ````javascript
-actorSheetAddTab(sheet, html, actor, tabData:{ id: string, label: string, html: string }, tabBody: string){
+actorSheetAddTab(sheet, html, actor, tabData: { id: string, label: string, html: string }, tabBody:string): void {
 
 }
 ````
 
-# currencyToLowestValue
-- functionality: transform Currencies to number representation of lowest value.
-- return: void
-  - ``void``
-- usage:
+# configAbilities
+- functionality: none
+- return: a list of Abilities available
+  - [AbilityConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#abilityconfig)[]
+- usage: 
 ```` javascript
-await beaversSystemInterface.currencyToLowestValue(currencies);
+const abilityList= beaversSystemInterface.configAbilities;
 ````
-- bsa-x: not needed
-- typescript
-````javascript
-currencyToLowestValue: (currencies: Currencies)=>number;
+- bsa-x:
+```` javascript
+get configAbilities() {
+ return ...
+}
 ````
 
-# currenciesToLowestValue
-- functionality: transform Currencies to number representation of lowest value.
-- return: void
-  - ``void``
-- usage:
+# configCanRollAbility
+- functionality: none
+- return: true when your system knows how to roll on an ability
+  - ``boolean``
+- usage: 
 ```` javascript
-await beaversSystemInterface.currenciesToLowestValue(currencies);
+const canRollAbility = beaversSystemInterface.configCanRollAbility;
 ````
-- bsa-x: not needed
-- typescript
-````javascript
-currenciesToLowestValue: (currencies: Currencies)=>number;
+- bsa-x:
+```` javascript
+get configCanRollAbility() {
+ return ...
+}
 ````
 
-# currencyToCurrencies
-- functionality: transform number representation of lowest value Currency to Currencies
-- return: Currencies upcasted to the highest Currency value possible
-  - [Currencies ](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencies)
+# configCurrencies
+This is for the one! main currencySystem only e.g. do not mix Dollar and Euro.
+- functionality: none
+- return: a list of Currencies available.
+  - [CurrencyConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencyconfig)[]
+- usage: 
+```` javascript
+const currencyList= beaversSystemInterface.configCurrencies;
+````
+- bsa-x:
+the label returened should be language dependent !
+```` javascript
+get configCurrencies() {
+ return ...
+}
+````
+
+# configLootItemType
+- functionality: none
+- return: the item type that is used for loot/money/treasure items.
+  - ``string``
+- usage: 
+```` javascript
+const lootItemType= beaversSystemInterface.configLootItemType;
+````
+- bsa-x:
+```` javascript
+get configLootItemType() {
+ return ...
+}
+````
+
+# configSkills
+- functionality: none
+- return: a list of Skills available
+  - [SkillConfig](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#skillconfig)[]
+- usage: 
+```` javascript
+const skillList= beaversSystemInterface.configSkills;
+````
+- bsa-x:
+```` javascript
+get configSkills() {
+ return ...
+}
+````
+# componentCreate
+can be also be used to clone Components 
+- functionality: creates a Component from given data
+- return: Component
+  - [Component](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#component)
 - usage:
 ```` javascript
-await beaversSystemInterface.currenciesToLowestValue(currencies);
+await beaversSystemInterface.componentCreate(data);
 ````
 - bsa-x: not needed
 - typescript
 ````javascript
-currencyToCurrencies: (lowestValue: number)=>Currencies;
+componentCreate:(data) => Component;
 ````
 
 # componentDefaultData
@@ -262,21 +241,6 @@ get componentDefaultData(): ComponentData {
                 itemType: undefined,
             }
 }
-````
-
-# componentCreate
-can be also be used to clone Components 
-- functionality: creates a Component from given data
-- return: Component
-  - [Component](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#component)
-- usage:
-```` javascript
-await beaversSystemInterface.componentCreate(data);
-````
-- bsa-x: not needed
-- typescript
-````javascript
-componentCreate:(data) => Component;
 ````
 
 # componentFromEntity
@@ -322,4 +286,32 @@ componentIsSame(a: ComponentData, b: ComponentData): boolean {
             const isSameItemType = a.itemType === b.itemType;
             return isSameName && isSameType && isSameItemType;
 }
+````
+
+# currenciesToLowestValue
+- functionality: transform Currencies to number representation of lowest value.
+- return: void
+  - ``void``
+- usage:
+```` javascript
+await beaversSystemInterface.currenciesToLowestValue(currencies);
+````
+- bsa-x: not needed
+- typescript
+````javascript
+currenciesToLowestValue: (currencies: Currencies)=>number;
+````
+
+# currencyToCurrencies
+- functionality: transform number representation of lowest value Currency to Currencies
+- return: Currencies upcasted to the highest Currency value possible
+  - [Currencies ](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#currencies)
+- usage:
+```` javascript
+await beaversSystemInterface.currenciesToLowestValue(currencies);
+````
+- bsa-x: not needed
+- typescript
+````javascript
+currencyToCurrencies: (lowestValue: number)=>Currencies;
 ````
