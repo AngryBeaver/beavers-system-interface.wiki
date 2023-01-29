@@ -403,3 +403,33 @@ const entity = await beaversSystemInterface.uuidToDocument(uuid);
 ````javascript
  uuidToDocument: (string)=>Promise<foundry.abstract.Document<any, any>>
 ````
+
+# objectAttributeGet
+- functionality: gets an attribute on an object (works also for doted attributes)
+- return: attributeValue
+  - ``any``
+- usage:
+```` javascript
+const entity = { system: {quantity: 10}};
+const value = beaversSystemInterface(entity,"system.quantity"); //10
+````
+- bsa-x: not needed
+- typescript
+````javascript
+objectAttributeGet:(obj:any, attribute:string)=>any,
+````
+
+# objectAttributeSet
+- functionality: sets an attribute on an object (works also for doted attributes)
+- return: void
+  - ``void``
+- usage:
+```` javascript
+const entity = { a: {b: "c"}};
+beaversSystemInterface(entity,"a.d","e"); // {a:{b:"c",d:"e"}}
+````
+- bsa-x: not needed
+- typescript
+````javascript
+objectAttributeSet:(obj:any, attribute:string, value)=>void,
+````
