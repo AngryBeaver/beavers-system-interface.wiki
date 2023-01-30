@@ -36,47 +36,14 @@ Currencies can be negative.
 ```` javascript
 await beaversSystemInterface.actorCurrenciesAdd(actor, currencies);
 ````
-- bsa-x: optional when default implementation is not for your system
-- default: only works if your system uses items for currencies
+- bsa-x: optional 
 ````javascript
 actorCurrenciesAdd(actor, currencies: Currencies): Promise<void> {
-            const actorCurrencies = beaversSystemInterface.actorCurrenciesGet(actor);
-            const actorValue = beaversSystemInterface.currenciesToLowestValue(actorCurrencies);
-            const addValue = beaversSystemInterface.currenciesToLowestValue(currencies);
-            const result = actorValue+addValue;
-            if (result < 0) {
-                throw new Error("negative money");
-            }
-            const resultCurrencies = beaversSystemInterface.currencyToCurrencies(result);
-            actor = await fromUuid(actor.uuid);
-            const deleteItems:string[] = []
-            const createItems:any[] = [];
-            //delete all previous currency items
-            beaversSystemInterface.configCurrencies.forEach(
-                currency => {
-                    const actorCurrencyComponent = beaversSystemInterface.actorComponentFind(actor,currency.component);
-                    if(actorCurrencyComponent.quantity > 0){
-                        deleteItems.push(actorCurrencyComponent.id);
-                    }
-                }
-            )
-            //add currency
-            for(const [key, value] of Object.entries(resultCurrencies)){
-                const configCurrency = this.configCurrencies.find(c=>c.id === key);
-                if(configCurrency === undefined){
-                    throw new Error("currency" +key+ " not valid");
-                }
-                const item = await beaversSystemInterface.uuidToDocument(configCurrency.uuid);
-                const itemData = item.toObject();
-                itemData[beaversSystemInterface.itemQuantityAttribute] = value;
-                if(itemData[beaversSystemInterface.itemQuantityAttribute] > 0) {
-                    createItems.push(itemData);
-                }
-            }
-            await actor.deleteEmbeddedDocuments("Item", deleteItems);
-            await actor.createEmbeddedDocuments("Item", createItems);
-        }
+   ...        
+}
 ````
+- default: works on systems where all currencies are items (uuid is set)
+
 
 # actorCurrenciesCanAdd
 Currencies can be negative.
@@ -101,21 +68,14 @@ actorCurrenciesCanAdd:(actor, currencies: Currencies)=>boolean;
 ```` javascript
 const currencies = await beaversSystemInterface.actorCurrenciesGet(actor);
 ````
-- bsa-x: optional when default implementation is not for your system
-- default: only works if your system uses items for currencies
+- bsa-x: optional
 ````javascript
 actorCurrenciesGet(actor): Currencies {
-            const result:Currencies = {};
-            beaversSystemInterface.configCurrencies.forEach(
-                currency => {
-                    const actorCurrencyComponent = beaversSystemInterface.actorComponentFind(actor,currency.component);
-                    result[currency.id] = actorCurrencyComponent.quantity;
-                }
-
-            )
-            return result;
+   ...
 }
 ````
+- default: works on systems where all currencies are items (uuid is set)
+
 
 # actorRollAbility
 - functionality: lets an actor roll on an ability
@@ -272,7 +232,7 @@ componentCreate:(data) => Component;
 ```` javascript
 componentData = mergeObject(beaversSystemInterface.componentDefaultData, data, {insertKeys: false});
 ````
-- bsa-x: optional if you need to define special keys
+- bsa-x: optional
 ````javascript
 get componentDefaultData(): ComponentData {
   return {
@@ -286,6 +246,7 @@ get componentDefaultData(): ComponentData {
             }
 }
 ````
+- default: works on systems that do not need any additional ComponentKeys
 
 # componentFromEntity
 - functionality: creates a Component from foundry document
@@ -296,7 +257,7 @@ get componentDefaultData(): ComponentData {
 const item = fromUuid(itemUuid);
 await beaversSystemInterface.componentFromEntity(item );
 ````
-- bsa-x: optional if you need to define special keys
+- bsa-x: optional
 ````javascript
 componentFromEntity(entity: any): Component {
   const data = {
@@ -311,6 +272,7 @@ componentFromEntity(entity: any): Component {
   return beaversSystemInterface.componentCreate(data);
 }
 ````
+- default: works on systems that do not need any additional ComponentKeys
 
 # componentIsSame
 - functionality: checks if two components are same not identical (e.g. uuids are not required to match)
@@ -322,7 +284,6 @@ beaversSystemInterface.componenentIsSame(componentA,ComponentB);
 //or simplified: componentA.isSame(componentB);
 ````
 - bsa-x: optional if you need to define a special rule
-- default: two components are identical when they match in name, type and itemType
 ````javascript
 componentIsSame(a: ComponentData, b: ComponentData): boolean {
             const isSameName = a.name === b.name;
@@ -331,6 +292,7 @@ componentIsSame(a: ComponentData, b: ComponentData): boolean {
             return isSameName && isSameType && isSameItemType;
 }
 ````
+- default: two components are identical when they match in name, type and itemType
 
 # currenciesToLowestValue
 - functionality: transform Currencies to number representation of lowest value.
