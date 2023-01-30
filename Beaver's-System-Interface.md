@@ -1,7 +1,7 @@
 # actorComponentFind
 - functionality: find a component on Actor
-- return: Component with quantity amount found on actor
-  - [Component](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#component)
+- return: Matching Components on actor and acuumulated quantity
+  - ``{components:Component[],quantity:number}``
 - usage:
 ```` javascript
 await beaversSystemInterface.actorComponentFind(actor, component: ComponentData);
