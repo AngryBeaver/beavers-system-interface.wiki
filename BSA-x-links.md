@@ -7,6 +7,13 @@ Just clone one of the repos below, read this [docu](https://github.com/AngryBeav
 
 Contact me if you want your bsa-x adaption to be linked here.
 # dnd5
+[project-url](https://github.com/AngryBeaver/bsa-dnd5e)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
+````
+
 
 # pf2e
 [project-url](https://github.com/AngryBeaver/bsa-pf2e)
