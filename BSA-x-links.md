@@ -9,3 +9,5 @@ Contact me if you want your bsa-x adaption to be linked here.
 # dnd5
 
 # pf2e
+[project-url](https://github.com/AngryBeaver/bsa-pf2e)
+module: https://github.com/AngryBeaver/bsa-pf2e/releases/latest/download/module.json
