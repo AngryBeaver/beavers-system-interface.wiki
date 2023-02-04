@@ -1,17 +1,3 @@
-# actorComponentFind
-- functionality: find a component on Actor
-- return: Matching Components on actor and acuumulated quantity
-  - ``{components:Component[],quantity:number}``
-- usage:
-```` javascript
-await beaversSystemInterface.actorComponentFind(actor, component: ComponentData);
-````
-- bsa-x: not needed.
-- typescript
-````javascript
-actorComponentFind:(actor,component: ComponentData)=>Component;
-````
-
 # actorComponentListAdd
 Component can be negative
 - functionality: Add components to actor
@@ -320,6 +306,20 @@ await beaversSystemInterface.currenciesToLowestValue(currencies);
 - typescript
 ````javascript
 currencyToCurrencies: (lowestValue: number)=>Currencies;
+````
+
+# itemListComponentFind
+- functionality: find a component in a List of Items
+- return: Matching Components in List and acuumulated quantity
+  - ``{components:Component[],quantity:number}``
+- usage:
+```` javascript
+await beaversSystemInterface.itemListComponentFind(itemList, component: ComponentData);
+````
+- bsa-x: not needed.
+- typescript
+````javascript
+itemListComponentFind:(itemList,component: ComponentData)=>{components:Component[],quantity:number};
 ````
 
 # itemPriceAttribute
