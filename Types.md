@@ -51,3 +51,18 @@ interface CurrencyConfig {
     component?: Component //will get automatically attached when an uuid is given
 }
 ````
+# SelectData
+````typescript
+interface SelectData {
+    choices:{
+        [id:string]:{     //id of your choice
+            text:string,  //text of your choice
+            img?:string   //optional image of your choice
+        }
+    },
+    selected?: string, //id of preselection
+    input?: string //name of input for usage within form
+    size?:"l"   //size of the selection height size:l = 30px height default 20px height
+}
+````
+
