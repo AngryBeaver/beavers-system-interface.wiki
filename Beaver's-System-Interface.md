@@ -450,5 +450,16 @@ const selection = await beaversSystemInterface.uiDialogSelect({
 ````javascript
 uiDialogSelect: (data: SelectData)=>Promise<string>;
 ````
+- selection without Dialog: see all options of [SelectData](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#selectdata)
+````javascript
+const selectData: SelectData = {choices:[
+    {text:"Carpenter's Tools:8",img:".."},
+    {text:"Cartographer's Tools:8",img:".."},
+    {text:"Weaver's Tools:8",img:".."},
+    {text:"Alchemist's Supplies:8",img:".."}
+  ]
+};
+await renderTemplate("modules/beavers-system-interface/templates/select.hbs",selectData);
+````
 
 
