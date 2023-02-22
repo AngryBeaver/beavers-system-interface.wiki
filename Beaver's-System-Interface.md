@@ -66,7 +66,7 @@ actorCurrenciesGet(actor): Currencies {
 # actorRollAbility
 - functionality: lets an actor roll on an ability
 - return: the roll
-  - ``Promise<any>``
+  - ``Promise<Roll>``
 - usage: 
 ```` javascript
 const roll = await beaversSystemInterface.actorRollAbility(actor,abilityId);
@@ -82,7 +82,7 @@ async actorRollAbility(actor, abilityId:string) {
 # actorRollSkill
 - functionality: lets an actor roll on a skill
 - return: the roll
-  - ``Promise<any>``
+  - ``Promise<Roll>``
 - usage: 
 ```` javascript
 const roll = await beaversSystemInterface.actorRollSkill(actor,skillId);
@@ -94,6 +94,23 @@ async actorRollSkill(actor, skillId:sting) {
 }
 ````
 - known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
+
+# actorRollTool
+- functionality: lets an actor roll on a tool
+- return: the roll
+  - ``Promise<Roll>``
+- usage: 
+```` javascript
+const roll = await beaversSystemInterface.actorRollTool(actor,item);
+````
+- bsa-x:
+````javascript
+async actorRollTool(actor, item) {
+  return ...
+}
+````
+- known problems: some modules change the outcome of a roll your module has to take care about that if it wants to support those modules.
+
 
 # actorSheetAddTab
 - functionality: Adds a Tab to the actorSheet
@@ -395,3 +412,43 @@ beaversSystemInterface(entity,"a.d","e"); // {a:{b:"c",d:"e"}}
 ````javascript
 objectAttributeSet:(obj:any, attribute:string, value)=>void,
 ````
+# onClickOutside
+- functionality: executes an action if clicked outside of an Element
+- return: void
+  - ``void``
+- usage:
+````javascript
+beaversSystemInterface.onClickOutside($(this),element=>element.hide());
+````
+- bsa-x: not needed
+- typescript
+````javascript
+onClickOutside:(selector:string|Element|JQuery,action:(selector:string|Element|JQuery)=>void)=>void
+````
+
+# uiDialogSelect
+- functionality: promts for a selection choice
+- return: choice
+  - ``Promise<string>``
+- usage:
+````javascript
+const selection = await beaversSystemInterface.uiDialogSelect({
+    choices:[
+    {text:"Carpenter's Tools:8",img:".."},
+    {text:"Cartographer's Tools:8",img:".."},
+    {text:"Weaver's Tools:8",img:".."},
+    {text:"Alchemist's Supplies:8",img:".."}
+  ]
+});
+````
+![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/selection.png)
+
+![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/dropdown.png)
+
+- bsa-x: not needed
+- typescript
+````javascript
+uiDialogSelect: (data: SelectData)=>Promise<string>;
+````
+
+
