@@ -451,6 +451,7 @@ const selection = await beaversSystemInterface.uiDialogSelect({
 uiDialogSelect: (data: SelectData)=>Promise<string>;
 ````
 - selection without Dialog: see all options of [SelectData](https://github.com/AngryBeaver/beavers-system-interface/wiki/Types#selectdata)
+  - normal selection does not allow images.
 ````javascript
 const selectData: SelectData = {choices:[
     {text:"Carpenter's Tools:8",img:".."},
