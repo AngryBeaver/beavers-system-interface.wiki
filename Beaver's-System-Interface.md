@@ -412,19 +412,6 @@ beaversSystemInterface(entity,"a.d","e"); // {a:{b:"c",d:"e"}}
 ````javascript
 objectAttributeSet:(obj:any, attribute:string, value)=>void,
 ````
-# onClickOutside
-- functionality: executes an action if clicked outside of an Element
-- return: void
-  - ``void``
-- usage:
-````javascript
-beaversSystemInterface.onClickOutside($(this),element=>element.hide());
-````
-- bsa-x: not needed
-- typescript
-````javascript
-onClickOutside:(selector:string|Element|JQuery,action:(selector:string|Element|JQuery)=>void)=>void
-````
 
 # uiDialogSelect
 - functionality: promts for a selection choice
@@ -441,8 +428,6 @@ const selection = await beaversSystemInterface.uiDialogSelect({
   ]
 });
 ````
-![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/selection.png)
-
 ![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/dropdown.png)
 
 - bsa-x: not needed
