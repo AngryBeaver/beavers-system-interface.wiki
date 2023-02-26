@@ -60,9 +60,10 @@ interface SelectData {
             img?:string   //optional image of your choice
         }
     },
-    selected?: string, //id of preselection
-    input?: string //name of input for usage within form
-    size?:"l"   //size of the selection height size:l = 30px height default 20px height
+    selected?: string,    //id of preselection
+    name?: string         //name of input for usage within form
+    size?:string          //height of the selection default 20px size:l=30px
+    disabled?:string      //simulates disabled
 }
 ````
 
