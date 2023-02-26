@@ -435,5 +435,5 @@ const selection = await beaversSystemInterface.uiDialogSelect({
 ````javascript
 uiDialogSelect: (data: SelectData)=>Promise<string>;
 ````
-see also [customElement beavers-selection](https://github.com/AngryBeaver/beavers-system-interface/wiki/Beaver's-System-Custom-Elements#beavers-selection]
+see also [customElement beavers-selection](https://github.com/AngryBeaver/beavers-system-interface/wiki/Beaver's-System-Custom-Elements#beavers-selection)
 
