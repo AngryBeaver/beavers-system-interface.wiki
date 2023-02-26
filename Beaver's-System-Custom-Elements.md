@@ -21,8 +21,7 @@ The following attributes are transformed
 
 ## interaction:
 instead of listening for a change event on a select element you need to listen on an InputEvent on an input element.
-``
+````javascript
 $(this).find('select').on('change',doAction);
 $(this).find('input').on('input',doAction);
-
-``
+````
