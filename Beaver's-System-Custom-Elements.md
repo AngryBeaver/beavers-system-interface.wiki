@@ -10,7 +10,7 @@ just surround your existing select box with a `<beavers-selection>`
  </select>
 </beavers-selection>
 ````
-![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/dropdown.png)
+![img.png](https://github.com/AngryBeaver/beavers-system-interface/blob/main/pictures/selectbox.png)
 
 The following attributes are transformed
 - `<select disabled`   //will emulate disabled selectbox
