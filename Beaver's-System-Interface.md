@@ -395,7 +395,7 @@ const value = beaversSystemInterface(entity,"system.quantity"); //10
 - bsa-x: not needed
 - typescript
 ````javascript
-objectAttributeGet:(obj:any, attribute:string)=>any,
+objectAttributeGet:(obj:any, attribute:string, fallback?:string)=>any,
 ````
 
 # objectAttributeSet
