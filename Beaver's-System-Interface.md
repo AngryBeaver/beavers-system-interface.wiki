@@ -10,7 +10,7 @@ await beaversSystemInterface.actorComponentListAdd(actor, componentList);
 - bsa-x: not needed.
 - typescript
 ````javascript
-actorComponentListAdd:(actor,componentList: Component[])=>Promise<void>;
+actorComponentListAdd:(actor,componentList: Component[])=>Promise<ItemChange>;
 ````
 
 # actorCurrenciesAdd
@@ -262,7 +262,7 @@ await beaversSystemInterface.componentFromEntity(item );
 ````
 - bsa-x: optional
 ````javascript
-componentFromEntity(entity: any): Component {
+componentFromEntity(entity: any, hasJsonData: boolean = false): Component {
   const data = {
                 id: entity.id,
                 uuid: entity.uuid,
@@ -271,6 +271,7 @@ componentFromEntity(entity: any): Component {
                 type : entity.documentName,
                 quantity: entity[beaversSystemInterface.itemQuantityAttribute] || 1,
                 itemType: entity.documentName === "Item" ? entity.type : undefined,
+                jsonData: hasJsonData? entity.toObject() : undefined
   }
   return beaversSystemInterface.componentCreate(data);
 }
