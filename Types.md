@@ -8,6 +8,7 @@ interface ComponentData {
     img: string;
     quantity: number;
     itemType?: string;      //if it is of type item there is an itemType
+    jsonData?: string;      //optional storage of the original object
     [key: string]: unknown; //this is system dependent information! do not rely on it. It is only needed for internal behavior e.g. isSame.
 
 }
@@ -66,4 +67,12 @@ interface SelectData {
     disabled?:string      //simulates disabled
 }
 ````
-
+# ItemChange
+````typescript
+interface ItemChange {
+    create: any[]
+    update: any[],
+    merge: string[],
+    delete: ComponentData[]
+}
+````
