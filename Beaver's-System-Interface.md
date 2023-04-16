@@ -355,6 +355,25 @@ get itemQuantityAttribute(): string {
 }
 ````
 
+# itemSheetReplaceContent
+- functionality: replace the main content in an item sheet
+- return: void
+  - ``void``
+- usage:
+```` javascript
+const app //provided by SheetApp
+const html //provided by SheetApp
+const element= $(await renderTemplate());( //the content of your sheet
+beaversSystemInterface.itemSheetReplaceContent(app, html, element);
+````
+- bsa-x: optional
+````javascript
+itemSheetReplaceContent(app, html, element): void {
+   html.find(".sheet-body").empty();
+   html.find(".sheet-body").append(element);
+}
+````
+
 # itemQuantityAttribute
 - functionality: none
 - return: attribute path to find quantity on item
