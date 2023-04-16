@@ -22,3 +22,12 @@ module:
 ````
 https://github.com/AngryBeaver/bsa-pf2e/releases/latest/download/module.json
 ````
+
+
+# swade
+[project-url](https://github.com/AngryBeaver/bsa-swade)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-swade/releases/latest/download/module.json
+````
