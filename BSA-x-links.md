@@ -1,11 +1,5 @@
-As BSA-X implementations are so tiny i was asamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
+As BSA-X implementations are so tiny i was ashamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
 
-# My System is not Covered
-If your System is not covered here your System is not yet supported. 
-Good news, you could write your bsa-x yourself, it is not that complicated.
-Just clone one of the repos below, read this [docu](https://github.com/AngryBeaver/beavers-system-interface) and adapt to your system.
-
-Contact me if you want your bsa-x adaption to be linked here.
 # dnd5
 [project-url](https://github.com/AngryBeaver/bsa-dnd5e)
 
@@ -31,3 +25,10 @@ module:
 ````
 https://github.com/AngryBeaver/bsa-swade/releases/latest/download/module.json
 ````
+
+# My System is not Covered
+If your System is not covered here your System is not yet supported. 
+Good news, you could write your bsa-x yourself, it is not that complicated.
+Just clone one of the repos below, read this [docu](https://github.com/AngryBeaver/beavers-system-interface) and adapt to your system.
+
+Contact me if you want your bsa-x adaption to be linked here.
