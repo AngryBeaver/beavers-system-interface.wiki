@@ -76,3 +76,9 @@ interface ItemChange {
     delete: ComponentData[]
 }
 ````
+# TokenMovementInstance 
+````typescript
+interface TokenMovementInstance {
+    move:(x:number,y:number)=>void
+}
+````
