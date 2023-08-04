@@ -433,6 +433,21 @@ beaversSystemInterface(entity,"a.d","e"); // {a:{b:"c",d:"e"}}
 objectAttributeSet:(obj:any, attribute:string, value)=>void,
 ````
 
+# tokenMovementCreate (v2.1.4)
+- functionality: creates a tokenMovementInstance to controll the movement of a token.
+- return: TokenMovementInstance
+  - ``TokenMovementInstance``
+- usage:
+```` javascript
+const tokenMovement = beaversSystemInterface.tokenMovementCreate("#uuidOfAnActor");
+tokenMovement.move(1,1);
+````
+- bsa-x: not needed
+- typescript
+````javascript
+tokenMovementCreate:(actorId:string)=>TokenMovementInstance,
+````
+
 # uiDialogSelect
 - functionality: promts for a selection choice
 - return: choice
