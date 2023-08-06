@@ -434,7 +434,7 @@ objectAttributeSet:(obj:any, attribute:string, value)=>void,
 ````
 
 # tokenMovementCreate (v2.1.4)
-- functionality: creates a tokenMovementInstance to controll the movement of a token.
+- functionality: creates a tokenMovementInstance to controll the movement of a token. With this your token moves smoothly around. e.g. it does not teleport the token instantly to the next grid and it does not wait for the token to acutally move visible to the next grid it stores your movement activity while the token visually moves to that position how ever long it takes to do this.
 - return: TokenMovementInstance
   - ``TokenMovementInstance``
 - usage:
