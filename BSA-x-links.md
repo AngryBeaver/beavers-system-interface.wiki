@@ -8,6 +8,14 @@ module:
 https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
 ````
 
+# dnd4e
+[project-url](https://github.com/AngryBeaver/bsa-dnd4e)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-dnd4e/releases/latest/download/module.json
+````
+
 # pf1
 [project-url](https://github.com/AngryBeaver/bsa-pf1)
 
