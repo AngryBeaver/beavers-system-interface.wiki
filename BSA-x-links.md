@@ -41,6 +41,15 @@ module:
 https://github.com/AngryBeaver/bsa-swade/releases/latest/download/module.json
 ````
 
+
+# swnr (Stars without numbers)
+[project-url](https://github.com/AngryBeaver/bsa-swade)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-swrn/releases/latest/download/module.json
+````
+
 # My System is not Covered
 If your System is not covered here your System is not yet supported. 
 Good news, you could write your bsa-x yourself, it is not that complicated.
