@@ -1,19 +1,19 @@
 As BSA-X implementations are so tiny i was ashamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
 
-# dnd5
-[project-url](https://github.com/AngryBeaver/bsa-dnd5e)
-
-module: 
-````
-https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
-````
-
 # dnd4e
 [project-url](https://github.com/AngryBeaver/bsa-dnd4e)
 
 module: 
 ````
 https://github.com/AngryBeaver/bsa-dnd4e/releases/latest/download/module.json
+````
+
+# dnd5
+[project-url](https://github.com/AngryBeaver/bsa-dnd5e)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
 ````
 
 # pf1
