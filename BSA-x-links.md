@@ -43,7 +43,7 @@ https://github.com/AngryBeaver/bsa-swade/releases/latest/download/module.json
 
 
 # swnr (Stars without numbers)
-[project-url](https://github.com/AngryBeaver/bsa-swade)
+[project-url](https://github.com/AngryBeaver/bsa-swrn)
 
 module: 
 ````
