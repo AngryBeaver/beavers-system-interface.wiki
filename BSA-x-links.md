@@ -41,6 +41,13 @@ module:
 https://github.com/AngryBeaver/bsa-swade/releases/latest/download/module.json
 ````
 
+# sfrpg ( Starfinder )
+[project-url](https://github.com/AngryBeaver/bsa-sfrpg)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-sfrpg/releases/latest/download/module.json
+````
 
 # swnr (Stars without numbers)
 [project-url](https://github.com/AngryBeaver/bsa-swrn)
@@ -49,6 +56,8 @@ module:
 ````
 https://github.com/AngryBeaver/bsa-swrn/releases/latest/download/module.json
 ````
+
+
 
 # My System is not Covered
 If your System is not covered here your System is not yet supported. 
