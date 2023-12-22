@@ -1,5 +1,13 @@
 As BSA-X implementations are so tiny i was ashamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
 
+# cyberpunk-red-core
+[project-url](https://github.com/AngryBeaver/bsa-cyberpunk-red-core)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-cyberpunk-red-core/releases/latest/download/module.json
+````
+
 # dnd4e
 [project-url](https://github.com/AngryBeaver/bsa-dnd4e)
 
