@@ -419,7 +419,8 @@ objectAttributeGet:(obj:any, attribute:string, fallback?:string)=>any,
 ````
 
 # objectAttributeSet
-- functionality: sets an attribute on an object (works also for doted attributes)
+- functionality: sets an attribute on an object (works also for doted attributes). This is similar to setProperties default Helper of foundry except this will also create the required path while foundry helpe stops on first unknown attribute and only create this.
+
 - return: void
   - ``void``
 - usage:
