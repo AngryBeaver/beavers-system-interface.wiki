@@ -8,7 +8,7 @@ module:
 https://github.com/AngryBeaver/bsa-cyberpunk-red-core/releases/latest/download/module.json
 ````
 
-# D35E (DND 3.5)
+# D35E (dnd 3.5)
 [project-url](https://github.com/AngryBeaver/bsa-D35E)
 
 module: 
