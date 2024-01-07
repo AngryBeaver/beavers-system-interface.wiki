@@ -1,5 +1,16 @@
 As BSA-X implementations are so tiny i was ashamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
 
+# A5E 
+[project-url](https://github.com/AngryBeaver/bsa-a5e)
+
+Carefully sheets are using svelete -> so sheet-extensions with jquery are not that well suited.
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-a5e/releases/latest/download/module.json
+````
+
+
 # cyberpunk-red-core
 [project-url](https://github.com/AngryBeaver/bsa-cyberpunk-red-core)
 
