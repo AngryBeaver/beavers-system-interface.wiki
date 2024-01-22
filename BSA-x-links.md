@@ -44,6 +44,14 @@ module:
 https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
 ````
 
+# fallout 2d20
+[project-url](https://github.com/AngryBeaver/bsa-fallout)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-fallout/releases/latest/download/module.json
+````
+
 # pf1
 [project-url](https://github.com/AngryBeaver/bsa-pf1)
 
