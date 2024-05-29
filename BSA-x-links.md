@@ -93,7 +93,13 @@ module:
 https://github.com/AngryBeaver/bsa-swrn/releases/latest/download/module.json
 ````
 
+# wfrp4e (Warhammer fantasy role play 4)
+[project-url](https://github.com/AngryBeaver/bsa-wfrp4e)
 
+module: 
+````
+https://github.com/AngryBeaver/bsa-wfrp4e/releases/latest/download/module.json
+````
 
 # My System is not Covered
 If your System is not covered here your System is not yet supported. 
