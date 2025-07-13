@@ -44,6 +44,14 @@ module:
 https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
 ````
 
+# fabula Ultima
+[project-url](https://github.com/AngryBeaver/bsa-projectfu)
+
+module: 
+````
+https://github.com/AngryBeaver/bsa-projectfu/releases/latest/download/module.json
+````
+
 # fallout 2d20
 [project-url](https://github.com/AngryBeaver/bsa-fallout)
 
