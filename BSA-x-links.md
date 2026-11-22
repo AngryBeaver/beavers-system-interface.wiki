@@ -1,5 +1,17 @@
 As BSA-X implementations are so tiny i was ashamed to register them as regular modul on foundry, but i still needed a place where you can find them so here they are listed:
 
+## Included automatically
+Following a decision in November 2026, BSA-X adaptions are moving into [Beaver's System Interface](https://github.com/AngryBeaver/beavers-system-interface) itself.
+For these systems no extra module is needed, the adaption is included and used automatically (from beavers-system-interface 2.4.0 on).
+An included adaption always wins over a separately installed bsa-x module, so that module can be uninstalled.
+
+| System | included since |
+|---|---|
+| Fabula Ultima (projectfu) | beavers-system-interface 2.4.0 |
+| Stars Without Number Revised (swnr) | beavers-system-interface 2.4.0 |
+
+## Separate modules
+
 # A5E 
 [project-url](https://github.com/AngryBeaver/bsa-a5e)
 
@@ -45,12 +57,9 @@ https://github.com/AngryBeaver/bsa-dnd5e/releases/latest/download/module.json
 ````
 
 # fabula Ultima
-[project-url](https://github.com/AngryBeaver/bsa-projectfu)
+**Included automatically in beavers-system-interface 2.4.0 (decision November 2026), no module needed.**
 
-module: 
-````
-https://github.com/AngryBeaver/bsa-projectfu/releases/latest/download/module.json
-````
+old module: [project-url](https://github.com/AngryBeaver/bsa-projectfu)
 
 # fallout 2d20
 [project-url](https://github.com/AngryBeaver/bsa-fallout)
@@ -94,12 +103,9 @@ https://github.com/AngryBeaver/bsa-sfrpg/releases/latest/download/module.json
 ````
 
 # swnr (Stars without numbers)
-[project-url](https://github.com/AngryBeaver/bsa-swrn)
+**Included automatically in beavers-system-interface 2.4.0 (decision November 2026), no module needed.**
 
-module: 
-````
-https://github.com/AngryBeaver/bsa-swrn/releases/latest/download/module.json
-````
+old module: [project-url](https://github.com/AngryBeaver/bsa-swnr)
 
 # wfrp4e (Warhammer fantasy role play 4)
 [project-url](https://github.com/AngryBeaver/bsa-wfrp4e)
