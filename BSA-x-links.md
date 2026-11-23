@@ -9,6 +9,7 @@ An included adaption always wins over a separately installed bsa-x module, so th
 |---|---|
 | Fabula Ultima (projectfu) | beavers-system-interface 2.4.0 |
 | Stars Without Number Revised (swnr) | beavers-system-interface 2.4.0 |
+| Call of Cthulhu 7th Edition (CoC7) | beavers-system-interface 2.5.0 |
 
 ## Separate modules
 
